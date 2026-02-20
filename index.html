@@ -1,0 +1,364 @@
+
+  <!DOCTYPE html>
+<html>
+<head>
+<title>Spotify Student Edition</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#121212;
+  color:white;
+  display:flex;
+  transition:0.3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width:220px;
+  background:#000;
+  padding:20px;
+  height:100vh;
+  transition:0.3s;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.circle {
+  width:40px;
+  height:40px;
+  background:#1db954;
+  border-radius:50%;
+  position:relative;
+  margin-right:10px;
+}
+
+.line {
+  position:absolute;
+  width:22px;
+  height:3px;
+  background:black;
+  border-radius:5px;
+  left:9px;
+}
+
+.l1 { top:12px; }
+.l2 { top:18px; }
+.l3 { top:24px; }
+
+.circle:hover {
+  transform:scale(1.1);
+  transition:0.3s;
+}
+
+.sidebar a {
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin:15px 0;
+}
+
+.sidebar a:hover {
+  color:#1db954;
+}
+
+/* MAIN */
+.main {
+  flex:1;
+  padding:30px;
+  overflow:auto;
+}
+
+.section {
+  margin-bottom:40px;
+}
+
+button {
+  padding:8px 12px;
+  border:none;
+  background:#1db954;
+  color:white;
+  cursor:pointer;
+  border-radius:5px;
+  margin:5px 0;
+}
+
+button:hover {
+  background:#17a74a;
+}
+
+.genre-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap:20px;
+}
+
+.card {
+  background:#181818;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover {
+  background:#282828;
+  transform:scale(1.05);
+}
+
+.card img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+input[type=range] {
+  width:200px;
+}
+
+.mood-btn {
+  background:#333;
+}
+
+.mood-btn:hover {
+  background:#1db954;
+}
+
+/* LIGHT MODE */
+.light-mode {
+  background:#f4f4f4;
+  color:#111;
+}
+
+.light-mode .sidebar {
+  background:#ffffff;
+}
+
+.light-mode .sidebar a {
+  color:#111;
+}
+
+.light-mode .card {
+  background:#e0e0e0;
+  color:#111;
+}
+
+.light-mode .mood-btn {
+  background:#ccc;
+  color:#111;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <div class="logo">
+    <div class="circle">
+      <div class="line l1"></div>
+      <div class="line l2"></div>
+      <div class="line l3"></div>
+    </div>
+    <h3>Spotify Student</h3>
+  </div>
+
+  <a href="#">Home</a>
+  <a href="#">Focus Mode</a>
+  <a href="#">Your Mood</a>
+  <a href="#">Analytics</a>
+
+  <hr style="margin:20px 0; border-color:#333;">
+
+  <button onclick="toggleTheme()" id="themeBtn">
+    Switch to Light Mode
+  </button>
+</div>
+
+<div class="main">
+
+  <h1>Welcome Back 🎧</h1>
+
+  <!-- MOOD -->
+  <div class="section">
+    <h2>Select Your Mood</h2>
+    <button class="mood-btn" onclick="setMood('Happy')">😊 Happy</button>
+    <button class="mood-btn" onclick="setMood('Chill')">😌 Chill</button>
+    <button class="mood-btn" onclick="setMood('Sad')">😔 Sad</button>
+    <button class="mood-btn" onclick="setMood('Energetic')">⚡ Energetic</button>
+    <p id="currentMood"></p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="section">
+    <h2>Focus Timer (25 Min)</h2>
+    <h3 id="timer">25:00</h3>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <!-- ENERGY -->
+  <div class="section">
+    <h2>Energy Level</h2>
+    <input type="range" min="1" max="10" value="5" id="energy">
+    <p>Level: <span id="energyValue">5</span></p>
+  </div>
+
+  <!-- SCORE -->
+  <div class="section">
+    <h2>Productivity Score</h2>
+    <p id="score">0</p>
+  </div>
+
+  <!-- SUGGESTION -->
+  <div class="section">
+    <h2>Smart Suggestion</h2>
+    <p id="suggestion"></p>
+  </div>
+
+  <!-- GENRES -->
+  <div class="section">
+    <h2>Genres For You</h2>
+    <div class="genre-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?w=400">
+        <p>Pop</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400">
+        <p>Rock</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=400">
+        <p>EDM</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=400">
+        <p>Jazz</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=400">
+        <p>Lofi</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=400">
+        <p>Indie</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+// Productivity storage
+let moodHistory = JSON.parse(localStorage.getItem("moods")) || [];
+let productivityPoints = parseInt(localStorage.getItem("score")) || 0;
+document.getElementById("score").innerText = productivityPoints;
+
+// Mood
+function setMood(mood){
+  moodHistory.push(mood);
+  localStorage.setItem("moods", JSON.stringify(moodHistory));
+  document.getElementById("currentMood").innerText = "Current Mood: " + mood;
+}
+
+// TIMER WITH PAUSE
+let time = 1500;
+let interval;
+let isRunning = false;
+
+function updateTimerDisplay(){
+  let minutes = Math.floor(time/60);
+  let seconds = time%60;
+  document.getElementById("timer").innerText =
+    minutes + ":" + (seconds<10?"0":"") + seconds;
+}
+
+function startTimer(){
+  if(isRunning) return;
+  isRunning = true;
+
+  interval = setInterval(function(){
+    time--;
+    updateTimerDisplay();
+
+    if(time < 0){
+      clearInterval(interval);
+      isRunning = false;
+      alert("Session Complete! 🎉");
+      productivityPoints += 10;
+      localStorage.setItem("score", productivityPoints);
+      document.getElementById("score").innerText = productivityPoints;
+      time = 1500;
+      updateTimerDisplay();
+    }
+  },1000);
+}
+
+function pauseTimer(){
+  clearInterval(interval);
+  isRunning = false;
+}
+
+function resetTimer(){
+  clearInterval(interval);
+  isRunning = false;
+  time = 1500;
+  updateTimerDisplay();
+}
+
+// Energy slider
+document.getElementById("energy").oninput = function(){
+  document.getElementById("energyValue").innerText = this.value;
+};
+
+// Suggestion
+function generateSuggestion(){
+  let hour = new Date().getHours();
+  let text = "";
+
+  if(hour >= 23 || hour <= 5){
+    text = "It's late 🌙 Try calming Lofi music.";
+  } 
+  else if(productivityPoints > 30){
+    text = "You're productive today! Keep going 💪";
+  } 
+  else {
+    text = "Start a focus session to boost productivity!";
+  }
+
+  document.getElementById("suggestion").innerText = text;
+}
+
+generateSuggestion();
+
+// Theme toggle
+function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+
+  if(document.body.classList.contains("light-mode")){
+    localStorage.setItem("theme","light");
+    document.getElementById("themeBtn").innerText = "Switch to Dark Mode";
+  } else {
+    localStorage.setItem("theme","dark");
+    document.getElementById("themeBtn").innerText = "Switch to Light Mode";
+  }
+}
+
+// Load saved theme
+if(localStorage.getItem("theme") === "light"){
+  document.body.classList.add("light-mode");
+  document.getElementById("themeBtn").innerText = "Switch to Dark Mode";
+}
+
+</script>
+
+</body>
+</html>
